@@ -84,10 +84,14 @@
           {{- end -}}
         {{- end -}}
 
-        {{- with index $websites (lower $name) -}}
-          <a href="{{ . }}">{{ $name }}</a>
+        {{- $key := lower $name -}}
+        {{- $langKey := printf "%s:%s" $key site.Language.Lang -}}
+        {{- $url := index $websites $langKey | default (index $websites $key) -}}
+
+        {{- with $url -}}
+        <a href="{{ . }}">{{ $name }}</a>
         {{- else -}}
-          {{ $name }}
+        {{- $name }}
         {{- end -}}
 
       {{- end -}}
@@ -102,7 +106,10 @@
 
 {{/* Official event website */}}
 {{ if $detail }}
-  {{ with $item.Params.event_url }}
+  {{ $urlKey := printf "event_url_%s" site.Language.Lang }}
+  {{ $eventURL := index $item.Params $urlKey | default $item.Params.event_url }}
+
+  {{ with $eventURL }}
     <div class="academic-event-label">Website</div>
     <div class="academic-event-website">
       <a href="{{ . }}">Official website</a>

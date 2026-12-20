@@ -9,3 +9,6 @@ btn_doi:
 
 btn_cite:
   other: "Cite"
+
+published_with:
+  other: "Made with {hugoblox}."

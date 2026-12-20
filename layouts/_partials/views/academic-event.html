@@ -8,8 +8,11 @@
 
   <div class="academic-event-content">
 
+    {{ $urlKey := printf "event_url_%s" site.Language.Lang }}
+    {{ $eventURL := index $item.Params $urlKey | default $item.Params.event_url }}
+
     <div class="academic-event-title">
-    {{ with $item.Params.event_url }}
+    {{ with $eventURL }}
         <a href="{{ . }}">{{ $item.Title }}</a>
     {{ else }}
         {{ $item.Title }}

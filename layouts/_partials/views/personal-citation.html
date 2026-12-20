@@ -25,10 +25,14 @@
       (with
       {{- range $i, $name := $coauthors -}}
         {{- if eq $i 0 }} {{ else if eq $i (sub (len $coauthors) 1) }} and {{ else }}, {{ end -}}
-        {{- with index $websites (lower $name) -}}
+        {{- $key := lower $name -}}
+        {{- $langKey := printf "%s:%s" $key site.Language.Lang -}}
+        {{- $url := index $websites $langKey | default (index $websites $key) -}}
+
+        {{- with $url -}}
           <a href="{{ . }}">{{ $name }}</a>
         {{- else -}}
-          {{ $name }}
+          {{- $name }}
         {{- end -}}
       {{- end -}}
       )

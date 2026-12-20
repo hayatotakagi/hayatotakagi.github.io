@@ -1,2 +1,5 @@
 btn_preprint:
   other: "arXiv"
+
+published_with:
+  other: "Made with {hugoblox}."

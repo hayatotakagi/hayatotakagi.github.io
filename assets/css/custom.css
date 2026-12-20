@@ -561,3 +561,20 @@ html[lang^="ja"] .academic-event-date {
     white-space: normal;
   }
 }
+/* ========================================
+   Site footer
+   ======================================== */
+
+footer.container {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  padding-inline: 1.5rem;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+footer .powered-by {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  padding-block: 0.15rem;
+}
