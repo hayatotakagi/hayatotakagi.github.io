@@ -881,3 +881,28 @@ footer .site-last-updated {
 .dark #about .prose h1 + p::after {
   background-color: #d9a4b3;
 }
+/* Animated publication attachment links */
+
+.hb-attachment-link .attachment-label {
+  display: inline-block;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: 0% 1px;
+  transition: background-size 0.28s ease;
+}
+
+.hb-attachment-link:is(:hover, :focus-visible) {
+  text-decoration: none;
+}
+
+.hb-attachment-link:is(:hover, :focus-visible)
+.attachment-label {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-attachment-link .attachment-label {
+    transition: none;
+  }
+}
