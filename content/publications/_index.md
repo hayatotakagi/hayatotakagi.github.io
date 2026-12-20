@@ -2,11 +2,11 @@
 title: Publications
 cms_exclude: true
 
+cascade:
+  profile: false
+  reading_time: false
+  share: false
+  pager: false
 # View.
 view: citation
-
-# Optional header image (relative to `static/media/` folder).
-banner:
-  caption: ''
-  image: ''
 ---

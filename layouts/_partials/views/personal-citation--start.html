@@ -1,0 +1,5 @@
+{{ $total := .config.len }}
+
+<div class="container max-w-3xl w-full">
+  <ol reversed class="paper-list"
+      style="counter-reset: paper {{ add $total 1 }};">

@@ -1,0 +1,29 @@
+{{ $item := .item }}
+
+<article class="academic-event-item">
+
+  <div class="academic-event-date">
+    {{ partial "academic-event-date.html" $item }}
+  </div>
+
+  <div class="academic-event-content">
+
+    <div class="academic-event-title">
+    {{ with $item.Params.event_url }}
+        <a href="{{ . }}">{{ $item.Title }}</a>
+    {{ else }}
+        {{ $item.Title }}
+    {{ end }}
+    </div>
+
+    {{ with $item.Params.title_ja }}
+      <div class="academic-event-ja" lang="ja">{{ . }}</div>
+    {{ end }}
+
+    <div class="academic-event-meta">
+      {{ partial "academic-event-info.html" (dict "item" $item "detail" false) }}
+    </div>
+
+  </div>
+
+</article>

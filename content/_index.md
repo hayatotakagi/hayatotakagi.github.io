@@ -4,58 +4,47 @@ summary: ''
 type: landing
 
 sections:
-  - block: resume-biography-3
-    content:
-      username: me
-      text: ''
-      headings:
-        about: 'About me'
-        education: 'Education'
-        interests: 'Research Interests'
-    design:
-      background:
-        gradient_mesh:
-          enable: false
-      name:
-        size: md
-      avatar:
-        size: small
-        shape: rounded
-
   - block: markdown
-    id: research
+    id: about
     content:
-      title: Research
+      title: ''
       text: |
-        My research focuses on birational geometry
-        over non-algebraically closed fields,
-        particularly real closed fields.
+        # Hayato Takagi
 
-        I am interested in rationality problems
-        for algebraic surfaces, Cremona groups,
-        and equivariant birational geometry.
+        髙木 颯斗
+
+        I am a Ph.D. student at the Graduate School of Mathematics, Nagoya University in Japan, under the supervision of Professor [Sho Tanimoto](https://shotanimoto.wordpress.com/).
+        
+        My research focuses on algebraic geometry over non-algebraically closed fields, particularly birational geometry over real closed fields.
+
+        ## Research Interests
+
+        - Birational geometry over non-algebraically closed fields
+        - Rationality and unirationality of algebraic varieties
+        - Cremona groups and equivariant birational geometry
+        - Interactions between birational geometry and semialgebraic topology
+        - Cohomological invariants in birational geometry
+
+        
+        ## Education
+
+        | Period | Degree / Program |
+        | :--- | :--- |
+        | 2025–present | **Doctoral Program** <br> Graduate School of Mathematics, Nagoya University |
+        | 2023–2025 | **Master of Mathematical Science** <br> Graduate School of Mathematics, Nagoya University |
+        | 2019–2023 | **Bachelor of Science** <br> Department of Mathematics, School of Science, Nagoya University |
+
+
+        ## Contact
+
+        [Graduate School of Mathematics, Nagoya University](https://www.math.nagoya-u.ac.jp/en/),
+         Japan.
+
+        Email: hayato.takagi.c6 [at] math.nagoya-u.ac.jp
+
+
     design:
       columns: '1'
-
-  - block: collection
-    id: papers
-    content:
-      title: Recent Publications
-      count: 5
-      filters:
-        folders:
-          - publications
-    design:
-      view: citation
-
-  - block: collection
-    id: talks
-    content:
-      title: Recent Talks
-      count: 5
-      filters:
-        folders:
-          - events
-    design:
-      view: compact
+      spacing:
+        padding: ['3rem', '0', '3rem', '0']
 ---

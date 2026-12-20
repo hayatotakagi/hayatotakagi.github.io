@@ -6,7 +6,7 @@
 # Website name (set in params.yaml under hugoblox.branding.name)
 title: Hayato Takagi
 # Website URL
-baseURL: 'https://hayato-takagi.github.io/'
+baseURL: 'https://hayatotakagi.github.io/'
 
 ############################
 ## LANGUAGE

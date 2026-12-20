@@ -1,0 +1,12 @@
+main:
+  - name: ホーム
+    pageRef: /
+    weight: 10
+
+  - name: 研究
+    pageRef: /research/
+    weight: 20
+
+  - name: 講演・研究集会
+    pageRef: /events/
+    weight: 30

@@ -1,0 +1,111 @@
+{{ $item := .item }}
+{{ $detail := .detail }}
+{{ $websites := hugo.Data.researcher_links | default dict }}
+
+{{/* Conference or seminar name */}}
+{{ if or $item.Params.event_name $item.Params.event_name_ja }}
+
+  {{ if $detail }}
+    <div class="academic-event-label">Event</div>
+  {{ end }}
+
+  <div class="academic-event-name">
+
+    {{ with $item.Params.event_name }}
+      <div>{{ . }}</div>
+    {{ end }}
+
+    {{ with $item.Params.event_name_ja }}
+      <div class="academic-event-ja" lang="ja">{{ . }}</div>
+    {{ end }}
+
+  </div>
+
+{{ end }}
+
+
+{{/* Location */}}
+{{ $location := $item.Params.location }}
+
+{{ if eq site.Language.Lang "ja" }}
+  {{ $location = $item.Params.location_ja | default $location }}
+{{ end }}
+
+{{ with $location }}
+
+  {{ if $detail }}
+    <div class="academic-event-label">Location</div>
+  {{ end }}
+
+  <div class="academic-event-location">{{ . }}</div>
+
+{{ end }}
+
+
+
+{{/* Co-organizers and organizer role */}}
+
+{{ $coorganizers := slice }}
+{{ $role := $item.Params.organizer_role | default "" }}
+
+{{ range $item.Params.organizers }}
+  {{ if and (ne (lower .) "hayato takagi") (ne (lower .) "me") }}
+    {{ $coorganizers = $coorganizers | append . }}
+  {{ end }}
+{{ end }}
+
+{{ if or $coorganizers $role }}
+
+  {{ if $detail }}
+    <div class="academic-event-label">Organization</div>
+  {{ end }}
+
+  <div class="academic-event-organizers">
+    {{- if not $detail }}({{ end -}}
+
+    {{- with $role -}}
+      <span class="academic-event-role">{{ . }}</span>
+    {{- end -}}
+
+    {{- if $coorganizers -}}
+
+      {{- if $role -}}
+        {{ print ", with " }}
+      {{- else if not $detail -}}
+        {{ print "with " }}
+      {{- end -}}
+
+      {{- range $i, $name := $coorganizers -}}
+        {{- if $i -}}
+          {{- if eq $i (sub (len $coorganizers) 1) -}}
+            {{ print " and " }}
+          {{- else -}}
+            {{ print ", " }}
+          {{- end -}}
+        {{- end -}}
+
+        {{- with index $websites (lower $name) -}}
+          <a href="{{ . }}">{{ $name }}</a>
+        {{- else -}}
+          {{ $name }}
+        {{- end -}}
+
+      {{- end -}}
+
+    {{- end -}}
+
+    {{- if not $detail }}){{ end -}}
+  </div>
+
+{{ end }}
+
+
+{{/* Official event website */}}
+{{ if $detail }}
+  {{ with $item.Params.event_url }}
+    <div class="academic-event-label">Website</div>
+    <div class="academic-event-website">
+      <a href="{{ . }}">Official website</a>
+    </div>
+  {{ end }}
+{{ end }}

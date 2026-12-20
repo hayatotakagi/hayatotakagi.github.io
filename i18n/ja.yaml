@@ -1,0 +1,11 @@
+btn_pdf:
+  other: "PDF"
+
+btn_preprint:
+  other: "arXiv"
+
+btn_doi:
+  other: "DOI"
+
+btn_cite:
+  other: "Cite"

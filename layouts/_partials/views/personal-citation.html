@@ -1,0 +1,52 @@
+{{ $item := .item }}
+{{ $year := $item.Date.Format "2006" }}
+{{ $pub := partial "functions/resolve_publication.html" $item }}
+{{ $has_attachments := partial "functions/has_attachments" $item }}
+
+{{ $coauthors := slice }}
+
+{{ range $item.Params.authors }}
+  {{ if and (ne . "me") (ne . "Hayato Takagi") }}
+    {{ $coauthors = $coauthors | append . }}
+  {{ end }}
+{{ end }}
+
+<li class="pub-list-item view-citation personal-citation">
+
+  <div class="paper-title">
+    <a href="{{ $item.RelPermalink }}">{{ $item.Title }}</a>.
+  </div>
+
+  
+  {{ $websites := hugo.Data.researcher_links | default dict }}
+
+  {{ if $coauthors }}
+    <div class="paper-coauthors">
+      (with
+      {{- range $i, $name := $coauthors -}}
+        {{- if eq $i 0 }} {{ else if eq $i (sub (len $coauthors) 1) }} and {{ else }}, {{ end -}}
+        {{- with index $websites (lower $name) -}}
+          <a href="{{ . }}">{{ $name }}</a>
+        {{- else -}}
+          {{ $name }}
+        {{- end -}}
+      {{- end -}}
+      )
+    </div>
+  {{ end }}
+
+
+  <div class="paper-venue">
+    {{ with $pub.display_short }}
+      {{ . | markdownify }}
+    {{ end }}
+    ({{ $year }}).
+  </div>
+
+  {{ if $has_attachments }}
+    <div class="flex flex-wrap space-x-3 paper-links">
+      {{ partial "page_links" (dict "page" $item "is_list" 1) }}
+    </div>
+  {{ end }}
+
+</li>

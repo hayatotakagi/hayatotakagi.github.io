@@ -4,7 +4,17 @@
 
 # Default language
 en:
-  locale: en-us
+  languageCode: en-us
+  languageName: English
+  weight: 1
+  title: Hayato Takagi
+
+ja:
+  languageCode: ja-jp
+  languageName: 日本語
+  weight: 2
+  title: 髙木 颯斗
+
   # Uncomment for multi-lingual sites, and move English content into `en` sub-folder.
   #contentDir: content/en
 

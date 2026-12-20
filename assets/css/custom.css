@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
+/* Academic page layout */
+:is(#about, #research, #education, #papers, #talks, #research-topics)
+.max-w-prose.items-center {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+  align-items: stretch;
+  text-align: left;
+}
+
+/* Markdown content */
+:is(#about, #research, #education, #research-topics) .prose {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+}
+
+/* Markdown headings */
+:is(#about, #research, #education, #research-topics) .prose
+:is(h1, h2, h3) {
+  text-align: left;
+}
+
+/* Research: publication list alignment */
+#papers div:has(> .view-citation) {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Avoid duplicate padding in nested containers */
+#papers .max-w-prose.items-center div:has(> .view-citation) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+/* Reduce spacing below the Papers heading */
+#papers .max-w-prose.items-center {
+  gap: 0;
+  margin-bottom: 0;
+}
+
+/* Remove extra space above the publication list */
+#papers div:has(> .view-citation) {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* Spacing between individual publications */
+#papers .view-citation {
+  margin-bottom: 1.25rem !important;
+}
+
+/* Research page headings */
+
+#research .prose h1 {
+  margin-bottom: 1.5rem;
+}
+
+#research .prose h1 + h2 {
+  margin-top: 0;
+}
+
+#research .prose h2:last-child {
+  margin-bottom: 1.5rem;
+}
+
+
+/* Remove redundant spacing around the publication list */
+#papers div:has(.view-citation) {
+  row-gap: 0;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+/* ========================================
+   Personal publication list
+   ======================================== */
+
+#papers .personal-citation {
+  line-height: 1.6;
+  margin-bottom: 1.0rem !important;
+}
+
+/* Paper title */
+#papers .paper-title {
+  font-weight: 500;
+}
+
+#papers .paper-title a {
+  color: #7a3949;
+  text-decoration: none;
+}
+
+#papers .paper-title a:hover {
+  text-decoration: underline;
+}
+
+/* Coauthors and publication information */
+#papers .paper-coauthors,
+#papers .paper-venue {
+  font-size: 0.95em;
+}
+
+/* Links to PDF, BibTeX, arXiv, and DOI */
+#papers .paper-links {
+  margin-top: 0.25rem;
+}
+
+/* Dark mode */
+.dark #papers .paper-title a {
+  color: #d9a4b3;
+}
+
+/* Coauthor website links */
+#papers .paper-coauthors a {
+  color: #7a3949;
+  text-decoration: none;
+  font-weight: inherit;
+}
+
+#papers .paper-coauthors a:hover {
+  text-decoration: underline;
+}
+
+.dark #papers .paper-coauthors a {
+  color: #d9a4b3;
+}
+/* Name heading on the homepage */
+#about .prose h1 {
+  margin-bottom: 0.3rem;
+}
+
+/* Japanese name */
+#about .prose h1 + p {
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.5;
+  opacity: 0.85;
+  margin-top: 0;
+  margin-bottom: 1.75rem;
+}
+/* Links on the homepage */
+#about .prose a {
+  color: #7a3949;
+  text-decoration: none;
+  font-weight: inherit;
+}
+
+#about .prose a:hover {
+  text-decoration: underline;
+}
+
+.dark #about .prose a {
+  color: #d9a4b3;
+}
+
+/* Education timeline */
+
+#about .prose table {
+  width: 100%;
+  border: none;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Hide the table header */
+#about .prose table thead {
+  display: none;
+}
+
+/* Remove horizontal borders */
+#about .prose table tbody tr {
+  border: none;
+}
+
+/* Spacing between entries */
+#about .prose table td {
+  padding: 0.6rem 0;
+  vertical-align: top;
+  border: none;
+}
+
+/* Date column */
+#about .prose table td:first-child {
+  width: 8.5rem;
+  padding-right: 1.5rem;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+/* Degree and affiliation */
+#about .prose table td:nth-child(2) {
+  line-height: 1.6;
+}
+
+/* Mobile layout */
+@media (max-width: 640px) {
+  #about .prose table td:first-child {
+    width: auto;
+    white-space: normal;
+    padding-right: 0.75rem;
+  }
+}
+
+/* ========================================
+   Automatic publication numbering
+   ======================================== */
+
+#papers .paper-list {
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+  list-style: none;
+}
+
+#papers .paper-list > .personal-citation {
+  display: list-item;
+  position: relative;
+  padding-inline-start: 2.25rem;
+  list-style: none;
+  counter-increment: paper -1;
+}
+
+/* Publication numbers */
+#papers .paper-list > .personal-citation::before {
+  content: "[" counter(paper) "]";
+  position: absolute;
+  top: 0;
+  left: 0;
+  font: inherit;
+  font-weight: 400;
+  font-variant-numeric: normal;
+  color: inherit;
+}
+/* Preserve the official spelling of arXiv */
+a.hb-attachment-link[href^="https://arxiv.org/abs/"] {
+  text-transform: none;
+}
+
+/* ========================================
+   Publication abstract layout
+   ======================================== */
+
+.paper-abstract-heading,
+.paper-abstract {
+  grid-column: 1 / -1;
+}
+
+.paper-abstract {
+  text-align: left;
+  line-height: 1.7;
+  hyphens: manual;
+  margin-bottom: 1.5rem;
+}
+/* Publication metadata labels */
+.paper-abstract ~ .font-bold.text-2xl {
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.paper-abstract {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  margin-bottom: 0.5rem;
+}
+
+/* ========================================
+   Talks & Events headings
+   ======================================== */
+
+:is(#talks-heading, #organized-heading)
+.max-w-prose.items-center {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+  align-items: stretch;
+  text-align: left;
+}
+
+:is(#talks-heading, #organized-heading) .prose {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+}
+
+:is(#talks-heading, #organized-heading) .prose :is(h1, h2, h3) {
+  text-align: left;
+}
+
+#talks-heading .prose h1 {
+  margin-bottom: 1.5rem;
+}
+
+#talks-heading .prose h1 + h2 {
+  margin-top: 0;
+}
+
+:is(#talks-heading, #organized-heading) .prose h2:last-child {
+  margin-bottom: 1.5rem;
+}
+
+/* ========================================
+   Talks & Events list
+   ======================================== */
+
+:is(#talks-list, #organized-list)
+.max-w-prose.items-center {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: 0;
+  align-items: stretch;
+}
+
+.academic-event-list {
+  width: 100%;
+  max-width: 48rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.academic-event-item {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: start;
+  margin-bottom: 1.75rem;
+  line-height: 1.6;
+}
+
+.academic-event-content {
+  min-width: 0;
+}
+
+.academic-event-date {
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+.academic-event-title {
+  font-weight: 500;
+}
+
+.academic-event-meta {
+  font-size: 0.95em;
+  line-height: 1.6;
+}
+
+.academic-event-meta > div {
+  margin-top: 0.15rem;
+}
+
+.academic-event-ja {
+  font-size: 0.9em;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.academic-event-location {
+  opacity: 0.85;
+}
+
+.academic-event-website {
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+.academic-event-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Academic event links */
+
+.academic-event-title a,
+.academic-event-organizers a,
+.academic-event-website a {
+  color: #7a3949;
+  text-decoration: none;
+}
+
+.academic-event-title a:hover,
+.academic-event-organizers a:hover,
+.academic-event-website a:hover {
+  text-decoration: underline;
+}
+
+.dark .academic-event-title a,
+.dark .academic-event-organizers a,
+.dark .academic-event-website a {
+  color: #d9a4b3;
+}
+
+/* Mobile layout */
+
+@media (max-width: 640px) {
+  .academic-event-item {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.3rem;
+  }
+}
+.academic-event-ja-detail {
+  font-size: 1.15rem;
+  font-weight: 400;
+  opacity: 0.8;
+  margin-top: 0.5rem;
+}
+/* Event detail metadata labels */
+
+.academic-event-label {
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.6;
+}
+/* Organizer role */
+
+.academic-event-role {
+  font-weight: 500;
+}
+/* ========================================
+   Japanese typography
+   ======================================== */
+
+/* Japanese typography */
+
+html[lang^="ja"] #about .prose {
+  line-height: 1.85;
+}
+
+html[lang^="ja"] .prose :is(h1, h2, h3) {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.prose h1 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+}
+
+html[lang^="ja"] #about .prose h1 + p {
+  font-size: 1.5rem;
+  letter-spacing: 0.01em;
+}
+
+/* Dates on the Japanese events page */
+
+html[lang^="ja"] .academic-event-date {
+  line-height: 1.6;
+  overflow-wrap: normal;
+}
+/* Japanese headings */
+
+html[lang^="ja"] .prose h1 {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+html[lang^="ja"] .prose h2 {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+html[lang^="ja"] .prose h3 {
+  font-weight: 500;
+
+}
+
+html[lang^="ja"] .prose :is(h1, h2, h3) {
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}

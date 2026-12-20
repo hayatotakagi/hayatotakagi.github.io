@@ -1,0 +1,51 @@
+{{- $start := time (.Params.event_start | default .Date) -}}
+{{- $end := .Params.event_end | default .Params.date_end -}}
+{{- $ja := eq site.Language.Lang "ja" -}}
+
+{{- if $end -}}
+  {{- $finish := time $end -}}
+
+  {{- if $ja -}}
+
+    {{- if eq ($start.Format "2006-01-02") ($finish.Format "2006-01-02") -}}
+      {{- $start.Format "2006年1月2日" -}}
+
+    {{- else if and (eq $start.Year $finish.Year) (eq $start.Month $finish.Month) -}}
+      {{- printf "%s–%s" ($start.Format "2006年1月2日") ($finish.Format "2日") -}}
+
+    {{- else if eq $start.Year $finish.Year -}}
+      {{- printf "%s–%s" ($start.Format "2006年1月2日") ($finish.Format "1月2日") -}}
+
+    {{- else -}}
+      {{- printf "%s–%s" ($start.Format "2006年1月2日") ($finish.Format "2006年1月2日") -}}
+
+    {{- end -}}
+
+  {{- else -}}
+
+    {{- if eq ($start.Format "2006-01-02") ($finish.Format "2006-01-02") -}}
+      {{- $start.Format "Jan 2, 2006" -}}
+
+    {{- else if and (eq $start.Year $finish.Year) (eq $start.Month $finish.Month) -}}
+      {{- printf "%s–%s" ($start.Format "Jan 2") ($finish.Format "2, 2006") -}}
+
+    {{- else if eq $start.Year $finish.Year -}}
+      {{- printf "%s – %s" ($start.Format "Jan 2") ($finish.Format "Jan 2, 2006") -}}
+
+    {{- else -}}
+      {{- printf "%s – %s" ($start.Format "Jan 2, 2006") ($finish.Format "Jan 2, 2006") -}}
+
+    {{- end -}}
+
+  {{- end -}}
+
+{{- else -}}
+
+  {{- if $ja -}}
+    {{- $start.Format "2006年1月2日" -}}
+  {{- else -}}
+    {{- $start.Format "Jan 2, 2006" -}}
+  {{- end -}}
+
+{{- end -}}
+

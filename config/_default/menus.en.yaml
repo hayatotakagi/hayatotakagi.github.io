@@ -1,0 +1,13 @@
+main:
+  - name: Home
+    url: /
+    weight: 10
+
+  - name: Research
+    url: /research/
+    weight: 20
+
+  - name: Talks & Events
+    url: /events/
+    weight: 30
+
