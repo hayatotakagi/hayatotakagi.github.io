@@ -10,10 +10,11 @@
 
     {{ $urlKey := printf "event_url_%s" site.Language.Lang }}
     {{ $eventURL := index $item.Params $urlKey | default $item.Params.event_url }}
+    {{ $isTalk := eq $item.Section "talks" }}
 
     <div class="academic-event-title">
-    {{ with $eventURL }}
-        <a href="{{ . }}" target="_blank" rel="noopener">{{ $item.Title }}</a>
+    {{ if and (not $isTalk) $eventURL }}
+        <a href="{{ $eventURL }}" target="_blank" rel="noopener">{{ $item.Title }}</a>
     {{ else }}
         {{ $item.Title }}
     {{ end }}

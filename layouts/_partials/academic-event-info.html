@@ -7,6 +7,11 @@
 {{/* Conference or seminar name */}}
 {{ if or $item.Params.event_name $item.Params.event_name_ja }}
 
+  {{ $urlKey := printf "event_url_%s" site.Language.Lang }}
+  {{ $eventURL := index $item.Params $urlKey | default $item.Params.event_url }}
+  {{ $isTalk := eq $item.Section "talks" }}
+  {{ $linkEventName := and $isTalk (not $detail) $eventURL }}
+
   {{ if $detail }}
     <div class="academic-event-label">Event</div>
   {{ end }}
@@ -14,11 +19,23 @@
   <div class="academic-event-name">
 
     {{ with $item.Params.event_name }}
-      <div>{{ . }}</div>
+      <div>
+        {{ if $linkEventName }}
+          <a href="{{ $eventURL }}" target="_blank" rel="noopener">{{ . }}</a>
+        {{ else }}
+          {{ . }}
+        {{ end }}
+      </div>
     {{ end }}
 
     {{ with $item.Params.event_name_ja }}
-      <div class="academic-event-ja" lang="ja">{{ . }}</div>
+      <div class="academic-event-ja" lang="ja">
+        {{ if $linkEventName }}
+          <a href="{{ $eventURL }}" target="_blank" rel="noopener">{{ . }}</a>
+        {{ else }}
+          {{ . }}
+        {{ end }}
+      </div>
     {{ end }}
 
   </div>

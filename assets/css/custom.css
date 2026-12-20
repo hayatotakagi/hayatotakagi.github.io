@@ -385,8 +385,8 @@ a.hb-attachment-link[href^="https://arxiv.org/abs/"] {
 }
 
 /* Academic event links */
-
 .academic-event-title a,
+.academic-event-name a,
 .academic-event-organizers a,
 .academic-event-website a {
   color: #7a3949;
@@ -394,12 +394,14 @@ a.hb-attachment-link[href^="https://arxiv.org/abs/"] {
 }
 
 .academic-event-title a:hover,
+.academic-event-name a:hover,
 .academic-event-organizers a:hover,
 .academic-event-website a:hover {
   text-decoration: underline;
 }
 
 .dark .academic-event-title a,
+.dark .academic-event-name a,
 .dark .academic-event-organizers a,
 .dark .academic-event-website a {
   color: #d9a4b3;
