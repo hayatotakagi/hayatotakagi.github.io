@@ -7,7 +7,7 @@ event_name_ja: "名古屋代数幾何学セミナー"
 
 event_url: "https://shotanimoto.wordpress.com/ag-seminar-2025-2026/"
 
-location: "Science A building A207, Nagoya University, Japan"
+location: "Nagoya University, Nagoya, Japan"
 location_ja: "名古屋大学（愛知県）"
 
 date: 2025-10-30

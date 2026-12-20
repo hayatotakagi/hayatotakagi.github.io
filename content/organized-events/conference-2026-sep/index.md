@@ -5,7 +5,7 @@ type: events
 
 event_url: "https://shotanimoto.wordpress.com/fano-varieties-and-related-topics/"
 
-location: "Sakata-Hirata Hall, Nagoya University, Japan"
+location: "Nagoya University, Nagoya, Japan"
 location_ja: "名古屋大学（愛知県）"
 
 date: 2026-09-14

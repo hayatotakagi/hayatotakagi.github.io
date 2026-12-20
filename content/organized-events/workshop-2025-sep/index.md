@@ -6,7 +6,7 @@ type: events
 
 event_url: "https://sites.google.com/view/nagoya-ag-seminar-2025/"
 
-location: "Room 509 in Math building, Nagoya University, Japan"
+location: "Nagoya University, Nagoya, Japan"
 location_ja: "名古屋大学（愛知県）"
 organizer_role_ja: "代表者"
 
