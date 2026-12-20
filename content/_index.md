@@ -13,6 +13,37 @@ sections:
 
         髙木 颯斗
 
+        <details class="home-blowup">
+          <summary>
+            <svg viewBox="0 8 200 134" aria-hidden="true">
+              <g class="blowup-lines">
+                <line x1="27" y1="75" x2="173" y2="75" style="--angle: -38.66deg; --level: -44px;"/>
+                <line x1="27" y1="75" x2="173" y2="75" style="--angle: -21.80deg; --level: -22px;"/>
+                <line x1="27" y1="75" x2="173" y2="75" style="--angle: 0deg; --level: 0px;"/>
+                <line x1="27" y1="75" x2="173" y2="75" style="--angle: 21.80deg; --level: 22px;"/>
+                <line x1="27" y1="75" x2="173" y2="75" style="--angle: 38.66deg; --level: 44px;"/>
+              </g>
+              <g class="blowup-point">
+                <circle cx="100" cy="75" r="3.7"/>
+                <text x="109" y="67">p</text>
+              </g>
+              <g class="blowup-exceptional">
+                <line x1="100" y1="14" x2="100" y2="136"/>
+                <circle cx="100" cy="31" r="3"/>
+                <circle cx="100" cy="53" r="3"/>
+                <circle cx="100" cy="75" r="3"/>
+                <circle cx="100" cy="97" r="3"/>
+                <circle cx="100" cy="119" r="3"/>
+                <text x="109" y="17">E</text>
+              </g>
+            </svg>
+            <span class="blowup-caption">
+              <span class="blowup-up">Blow up</span>
+              <span class="blowup-down">Blow down</span>
+            </span>
+          </summary>
+        </details>
+
         I am a Ph.D. student at the Graduate School of Mathematics, Nagoya University in Japan, under the supervision of Professor [Sho Tanimoto](https://shotanimoto.wordpress.com/).
         
         My research focuses on algebraic geometry over non-algebraically closed fields, particularly birational geometry over real closed fields.

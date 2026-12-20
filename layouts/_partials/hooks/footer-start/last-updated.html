@@ -1,3 +1,21 @@
+{{/* QED symbol and back-to-top link */}}
+
+{{ $backToTop := "Back to top" }}
+{{ if eq site.Language.Lang "ja" }}
+  {{ $backToTop = "ページの先頭へ" }}
+{{ end }}
+
+<div class="footer-qed">
+  <a href="#top"
+     class="footer-qed-link"
+     aria-label="{{ $backToTop }}">
+    <span class="footer-qed-square" aria-hidden="true"></span>
+    <span class="footer-qed-tooltip" aria-hidden="true">
+      {{ $backToTop }}
+    </span>
+  </a>
+</div>
+
 {{ with os.Getenv "HUGO_SITE_LAST_UPDATED" }}
   {{ $date := time.AsTime . }}
   <p class="site-last-updated">
