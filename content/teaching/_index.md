@@ -24,12 +24,18 @@ sections:
         | Fall 2023 | Linear Algebra II |
         | Spring 2023 | Linear Algebra I |
 
+        
         ## Tutoring
+
+        **[Freshman Seminar](https://sites.google.com/site/nagoyafreshseminar)**
+
+        A seminar program for undergraduate students led by graduate students.
 
         | Period | Course |
         | :--- | :--- |
-        | 2026–2027 | **Freshman Seminar** <br> Introduction to Algebraic Curves |
-        | 2025–2026 | **Freshman Seminar** <br> Geometry of Projective Spaces |
+        | 2026–2027 | **Introduction to Algebraic Geometry** <br> Textbook: T. Kajiwara, *[Introduction to Algebraic Curves](https://www.nippyo.co.jp/shop/book/2400.html)* (in Japanese). |
+        | 2025–2026 | **Projective Algebraic Geometry** <br> Textbook: Y. Kawamata, *[Geometry of Projective Spaces](https://www.asakura.co.jp/detail.php?book_code=11591)* (in Japanese). |
+
 
     design:
       columns: '1'
