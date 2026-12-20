@@ -10,3 +10,7 @@ main:
   - name: 講演・研究集会
     pageRef: /events/
     weight: 30
+
+  - name: 教育活動
+    pageRef: /teaching/
+    weight: 40

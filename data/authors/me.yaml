@@ -28,7 +28,7 @@ affiliations:
 
 links:
   - icon: at-symbol
-    url: "hayato.takagi.c6[at]math.nagoya-u.ac.jp"
+    url: "hayato.takagi.c6@math.nagoya-u.ac.jp"
     label: Email
 
 interests:
@@ -43,12 +43,12 @@ education:
     institution: "Nagoya University"
     start: 2025-04-01
 
-  - degree: M.Sc. in Mathematics
+  - degree: Master of Mathematical Science
     institution: "Nagoya University"
     start: 2023-04-01
     end: 2025-03-31
 
-  - degree: B.Sc. in Mathematics
+  - degree: Bachelor of Science
     institution: "Nagoya University"
     start: 2019-04-01
     end: 2023-03-31
