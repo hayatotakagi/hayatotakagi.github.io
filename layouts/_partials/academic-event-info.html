@@ -89,7 +89,7 @@
         {{- $url := index $websites $langKey | default (index $websites $key) -}}
 
         {{- with $url -}}
-        <a href="{{ . }}">{{ $name }}</a>
+        <a href="{{ . }}" target="_blank" rel="noopener">{{ $name }}</a>
         {{- else -}}
         {{- $name }}
         {{- end -}}
@@ -112,7 +112,7 @@
   {{ with $eventURL }}
     <div class="academic-event-label">Website</div>
     <div class="academic-event-website">
-      <a href="{{ . }}">Official website</a>
+      <a href="{{ . }}" target="_blank" rel="noopener">Official website</a>
     </div>
   {{ end }}
 {{ end }}

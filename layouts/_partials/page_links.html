@@ -68,6 +68,13 @@
       {{ $target = "target=\"_blank\"" }}
       {{ $rel = $rel | append "noopener" }}
     {{ end }}
+    {{/* Open local PDF files in a new tab */}}
+    {{ if strings.HasSuffix (lower (urls.Parse $url).Path) ".pdf" }}
+      {{ $target = "target=\"_blank\"" }}
+      {{ if not (in $rel "noopener") }}
+        {{ $rel = $rel | append "noopener" }}
+      {{ end }}
+    {{ end }}
 
     {{ $classes := printf "hb-attachment-link %s" (cond $is_list "hb-attachment-link-small" "hb-attachment-link-large") }}
     {{ $label := .label }}

@@ -13,7 +13,7 @@
 
     <div class="academic-event-title">
     {{ with $eventURL }}
-        <a href="{{ . }}">{{ $item.Title }}</a>
+        <a href="{{ . }}" target="_blank" rel="noopener">{{ $item.Title }}</a>
     {{ else }}
         {{ $item.Title }}
     {{ end }}

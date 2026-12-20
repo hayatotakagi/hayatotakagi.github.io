@@ -1,0 +1,9 @@
+{{- $url := urls.Parse .Destination -}}
+{{- $siteURL := urls.Parse site.BaseURL -}}
+{{- $external := and (ne $url.Host "") (ne $url.Host $siteURL.Host) -}}
+{{- $pdf := strings.HasSuffix (lower $url.Path) ".pdf" -}}
+
+<a href="{{ .Destination | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- if or $external $pdf }} target="_blank" rel="noopener"{{ end -}}
+>{{ .Text | safeHTML }}</a>

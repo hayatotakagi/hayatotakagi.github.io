@@ -30,7 +30,7 @@
         {{- $url := index $websites $langKey | default (index $websites $key) -}}
 
         {{- with $url -}}
-          <a href="{{ . }}">{{ $name }}</a>
+          <a href="{{ . }}" target="_blank" rel="noopener">{{ $name }}</a>
         {{- else -}}
           {{- $name }}
         {{- end -}}
