@@ -1,6 +1,6 @@
 ---
 title: ''
-summary: "Personal website of Hayato Takagi, a Ph.D. student at the Graduate School of Mathematics, Nagoya University. My research focuses on algebraic geometry, particularly birational geometry over real closed fields."
+summary: "Personal academic website of Hayato Takagi (髙木 颯斗). Research in algebraic geometry, with information on publications, talks, and teaching."
 type: landing
 
 sections:

@@ -12,13 +12,12 @@ hugoblox:
   # Site-level branding (for people/profiles, use the author system in content/authors/)
   # ────────────────────────────────────────────────────────────────────────────
   
-  identity:
+    identity:
     name: "Hayato Takagi"
     organization: ""
     type: person
     tagline: "Algebraic Geometry"
-    description: "Personal website of Hayato Takagi (髙木 颯斗), a Ph.D. student in mathematics at Nagoya University, working on algebraic geometry, particularly birational geometry over real closed fields."
-
+    description: "Personal academic website of Hayato Takagi (髙木 颯斗). Research in algebraic geometry, with information on publications, talks, and teaching."
 
   # ────────────────────────────────────────────────────────────────────────────
   # THEME
@@ -118,7 +117,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   seo:
     # Browser tab title override (defaults to identity.name if not set)
-    title: "Hayato Takagi | Mathematics, Nagoya University"
+    title: "Hayato Takagi | Personal Academic Website"
     # For local_business identity type only
     location:
       address:
