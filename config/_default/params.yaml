@@ -12,7 +12,7 @@ hugoblox:
   # Site-level branding (for people/profiles, use the author system in content/authors/)
   # ────────────────────────────────────────────────────────────────────────────
   
-    identity:
+  identity:
     name: "Hayato Takagi"
     organization: ""
     type: person
