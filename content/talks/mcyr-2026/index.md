@@ -6,7 +6,11 @@ type: events
 event_name: "The 22nd Mathematics Conference for Young Researchers"
 event_name_ja: "第22回数学総合若手研究集会 〜数学の交叉点〜"
 
-event_url: "https://www.math.sci.hokudai.ac.jp/~wakate/mcyr/2026/ja/index.html"
+
+event_url: "https://www.math.sci.hokudai.ac.jp/~wakate/mcyr/2026/en/index.html"
+event_url_en: "https://www.math.sci.hokudai.ac.jp/~wakate/mcyr/2026/en/index.html"
+event_url_ja: "https://www.math.sci.hokudai.ac.jp/~wakate/mcyr/2026/ja/index.html"
+
 
 location: "Science Bldg. #5, Hokkaido University, Japan"
 
