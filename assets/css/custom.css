@@ -765,49 +765,39 @@ footer .site-last-updated {
   opacity: 0.3;
 }
 
+
 /* ========================================
-   Interactive blow-up on the homepage
+   Interactive split quadric on the homepage
    ======================================== */
 
 #about .prose {
   position: relative;
 }
 
-#about .home-blowup {
-  --blowup-color: #7a3949;
-  --blowup-duration: 0.65s;
+#about .home-quadric {
+  --quadric-color: #7a3949;
 
-  width: 9rem;
-  margin: 0 auto 1.5rem;
-  color: var(--blowup-color);
-}
-
-.dark #about .home-blowup {
-  --blowup-color: #d9a4b3;
-}
-
-/* Clickable diagram */
-
-#about .home-blowup summary {
   display: block;
-  list-style: none;
+  width: 9rem;
+  padding: 0;
+  margin: 0 auto 1.5rem;
+
+  border: none;
+  background: transparent;
+  color: var(--quadric-color);
+
   cursor: pointer;
   text-align: center;
-  color: inherit;
   line-height: 1.2;
 }
 
-#about .home-blowup summary::-webkit-details-marker {
-  display: none;
+.dark #about .home-quadric {
+  --quadric-color: #d9a4b3;
 }
 
-#about .home-blowup summary:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 5px;
-  border-radius: 3px;
-}
+/* SVG */
 
-#about .home-blowup svg {
+#about .home-quadric svg {
   display: block;
   width: 100%;
   height: auto;
@@ -815,102 +805,53 @@ footer .site-last-updated {
   overflow: visible;
 }
 
-/* Family of lines */
+/* Caption */
 
-.blowup-lines line {
-  stroke: currentColor;
-  stroke-width: 1.25;
-  stroke-opacity: 0.65;
-
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: rotate(var(--angle));
-
-  transition: transform var(--blowup-duration)
-    cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.home-blowup[open] .blowup-lines line {
-  transform: translateY(var(--level));
-}
-
-/* Original point and exceptional divisor */
-
-.blowup-point,
-.blowup-exceptional {
-  fill: currentColor;
-  transition: opacity 0.45s ease;
-}
-
-.blowup-exceptional {
-  opacity: 0;
-}
-
-.blowup-exceptional line {
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-.home-blowup[open] .blowup-point {
-  opacity: 0;
-}
-
-.home-blowup[open] .blowup-exceptional {
-  opacity: 1;
-}
-
-/* Mathematical labels */
-
-.home-blowup svg text {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 14px;
-  font-style: italic;
-  font-weight: 400;
-}
-
-/* Action caption */
-
-#about .home-blowup .blowup-caption {
+#about .home-quadric .quadric-caption {
   display: block;
   margin-top: -0.2rem;
+
   font-family: Georgia, "Times New Roman", serif;
   font-size: 0.8rem;
   font-style: italic;
   font-weight: 400;
   line-height: 1.2;
+
+  color: inherit;
   opacity: 0.75;
+
   transition: opacity 0.2s ease;
 }
 
-.home-blowup summary:hover .blowup-caption {
+/* Interaction */
+
+#about .home-quadric:is(:hover, :focus-visible)
+.quadric-caption {
   opacity: 1;
 }
 
-.blowup-down,
-.home-blowup[open] .blowup-up {
-  display: none;
-}
-
-.home-blowup[open] .blowup-down {
-  display: inline;
+#about .home-quadric:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 3px;
 }
 
 /* Desktop positioning */
 
 @media (min-width: 768px) {
-  #about .home-blowup {
+  #about .home-quadric {
     position: absolute;
     top: -0.25rem;
     right: 0;
     margin: 0;
   }
 
-  #about .prose:has(.home-blowup) h1,
-  #about .prose:has(.home-blowup) h1 + p {
+  #about .prose:has(.home-quadric) h1,
+  #about .prose:has(.home-quadric) h1 + p {
     padding-right: 10rem;
   }
 
-  #about .prose:has(.home-blowup) h1 + p {
+  #about .prose:has(.home-quadric) h1 + p {
     min-height: 2.75rem;
   }
 }
@@ -918,58 +859,7 @@ footer .site-last-updated {
 /* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
-  .blowup-lines line,
-  .blowup-point,
-  .blowup-exceptional,
-  .blowup-caption {
+  #about .home-quadric .quadric-caption {
     transition: none;
   }
-}
-
-/* ========================================
-   Animated publication attachment links
-   ======================================== */
-
-.hb-attachment-link .attachment-label {
-  display: inline-block;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: left bottom;
-  background-size: 0% 1px;
-  transition: background-size 0.28s ease;
-}
-
-.hb-attachment-link:is(:hover, :focus-visible) {
-  text-decoration: none;
-}
-
-.hb-attachment-link:is(:hover, :focus-visible)
-.attachment-label {
-  background-size: 100% 1px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hb-attachment-link .attachment-label {
-    transition: none;
-  }
-}
-@media (hover: hover) {
-  #about .home-blowup .blowup-caption {
-    opacity: 0.4;
-  }
-
-  #about .home-blowup summary:is(:hover, :focus-visible)
-  .blowup-caption {
-    opacity: 1;
-  }
-}
-#about .prose h1 + p::after {
-  content: "";
-  display: inline-block;
-  width: 3rem;
-  height: 1px;
-  margin-left: 1rem;
-  vertical-align: middle;
-  background-color: var(--academic-accent);
-  opacity: 0.65;
 }
