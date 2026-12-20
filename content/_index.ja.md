@@ -39,7 +39,7 @@ sections:
 
         Email: hayato.takagi.c6 [at] math.nagoya-u.ac.jp
 
-        [researchmap](https://researchmap.jp/hayatotakagi)
+        [ORCID](https://orcid.org/0009-0006-0439-5929) · [researchmap](https://researchmap.jp/hayatotakagi)
 
     design:
       columns: '1'
