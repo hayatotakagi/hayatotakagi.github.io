@@ -7,7 +7,7 @@ main:
     url: /research/
     weight: 20
 
-  - name: Talks & Events
+  - name: Talks & Conferences
     url: /events/
     weight: 30
 
