@@ -11,20 +11,14 @@ hugoblox:
   # IDENTITY
   # Site-level branding (for people/profiles, use the author system in content/authors/)
   # ────────────────────────────────────────────────────────────────────────────
+  
   identity:
-    # Site name - shown in navbar, footer, copyright, and browser title by default
     name: "Hayato Takagi"
-    # Legal entity for copyright notices (defaults to name if not set)
     organization: ""
-    # Schema.org type for structured data
-    type: person # person | organization | local_business
-    # Short tagline displayed on your site
-    tagline: "Mathematics"
-    # Site meta description for search engines and social sharing
-    description: "Personal website of Hayato Takagi."
-    # Social accounts (used for meta tags like Twitter Cards)
-    social:
-      twitter: "" # Twitter/X handle for Twitter Cards (without @)
+    type: person
+    tagline: "Algebraic Geometry"
+    description: "Personal website of Hayato Takagi (髙木 颯斗), a Ph.D. student in mathematics at Nagoya University, working on algebraic geometry, particularly birational geometry over real closed fields."
+
 
   # ────────────────────────────────────────────────────────────────────────────
   # THEME
@@ -127,7 +121,7 @@ hugoblox:
   # ────────────────────────────────────────────────────────────────────────────
   seo:
     # Browser tab title override (defaults to identity.name if not set)
-    title: ""
+    title: "Hayato Takagi | Mathematics, Nagoya University"
     # For local_business identity type only
     location:
       address:
