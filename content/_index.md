@@ -42,6 +42,8 @@ sections:
 
         Email: hayato.takagi.c6 [at] math.nagoya-u.ac.jp
 
+        [researchmap](https://researchmap.jp/hayatotakagi)
+
 
     design:
       columns: '1'
