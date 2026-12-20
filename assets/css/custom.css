@@ -432,24 +432,44 @@ a.hb-attachment-link[href^="https://arxiv.org/abs/"] {
 .academic-event-role {
   font-weight: 500;
 }
+
+/* ========================================
+   Common heading sizes
+   ======================================== */
+
+:is(#about, #research, #talks-heading, #organized-heading)
+.prose h1 {
+  font-size: clamp(2.25rem, 5vw, 3rem);
+  line-height: 1.3;
+}
+
+:is(#about, #research, #talks-heading, #organized-heading)
+.prose h2 {
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  line-height: 1.4;
+}
+
+:is(#about, #research, #talks-heading, #organized-heading)
+.prose h3 {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
 /* ========================================
    Japanese typography
    ======================================== */
-
-/* Japanese typography */
 
 html[lang^="ja"] #about .prose {
   line-height: 1.85;
 }
 
 html[lang^="ja"] .prose :is(h1, h2, h3) {
-  font-weight: 600;
+  font-family: "Zen Kaku Gothic New", sans-serif;
+  font-weight: 700;
   letter-spacing: 0.03em;
 }
 
-.prose h1 {
-  font-size: clamp(2.25rem, 5vw, 3rem);
-}
+/* Romanized name on the Japanese Home page */
 
 html[lang^="ja"] #about .prose h1 + p {
   font-size: 1.5rem;
@@ -461,26 +481,4 @@ html[lang^="ja"] #about .prose h1 + p {
 html[lang^="ja"] .academic-event-date {
   line-height: 1.6;
   overflow-wrap: normal;
-}
-/* Japanese headings */
-
-html[lang^="ja"] .prose h1 {
-  font-weight: 600;
-  letter-spacing: 0.03em;
-}
-
-html[lang^="ja"] .prose h2 {
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-html[lang^="ja"] .prose h3 {
-  font-weight: 500;
-
-}
-
-html[lang^="ja"] .prose :is(h1, h2, h3) {
-  font-family: "Zen Kaku Gothic New", sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.03em;
 }
