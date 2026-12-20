@@ -1,5 +1,5 @@
 ---
-title: Talks & Events
+title: Talks & Conferences
 type: landing
 
 sections:
