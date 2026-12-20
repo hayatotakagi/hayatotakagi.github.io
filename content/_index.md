@@ -1,6 +1,6 @@
 ---
 title: ''
-summary: ''
+summary: "Personal website of Hayato Takagi, a Ph.D. student at the Graduate School of Mathematics, Nagoya University. My research focuses on algebraic geometry, particularly birational geometry over real closed fields."
 type: landing
 
 sections:
@@ -33,6 +33,15 @@ sections:
         | 2025–present | **Doctoral Program** <br> Graduate School of Mathematics, Nagoya University |
         | 2023–2025 | **Master of Mathematical Science** <br> Graduate School of Mathematics, Nagoya University |
         | 2019–2023 | **Bachelor of Science** <br> Department of Mathematics, School of Science, Nagoya University |
+
+
+        ## Grants and Fellowships
+
+        | Period | Program |
+        | :--- | :--- |
+        | 2025–2028 | **[THERS Make New Standards Program for the Next Generation Researchers](https://dec.nagoya-u.ac.jp/phd-mns/en/)** <br> JST SPRING, Nagoya University |
+
+
 
 
         ## Contact

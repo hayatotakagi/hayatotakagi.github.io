@@ -1,0 +1,10 @@
+{{ with os.Getenv "HUGO_SITE_LAST_UPDATED" }}
+  {{ $date := time.AsTime . }}
+  <p class="site-last-updated">
+    {{ if eq site.Language.Lang "ja" }}
+      最終更新日：<time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "2006年1月2日" }}</time>
+    {{ else }}
+      Last updated: <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date.Format "January 2, 2006" }}</time>
+    {{ end }}
+  </p>
+{{ end }}

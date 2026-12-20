@@ -578,3 +578,13 @@ footer .powered-by {
   line-height: 1.6;
   padding-block: 0.15rem;
 }
+/* Site-wide last updated date */
+
+footer .site-last-updated {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  opacity: 0.8;
+}

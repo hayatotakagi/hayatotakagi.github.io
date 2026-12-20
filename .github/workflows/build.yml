@@ -126,13 +126,17 @@ jobs:
       id: pages
       uses: actions/configure-pages@v5
 
+    
     - name: Build with Hugo
       env:
         HUGO_ENVIRONMENT: production
         HUGO_BLOX_LICENSE: ${{ secrets.HUGO_BLOX_LICENSE }}
       run: |
+        export HUGO_SITE_LAST_UPDATED="$(TZ=Asia/Tokyo date -d "@$(git log -1 --format=%ct)" +%F)"
+        echo "Site last updated: $HUGO_SITE_LAST_UPDATED"
         echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
         hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+
 
     - name: Generate Pagefind search index (if applicable)
       run: |
