@@ -1,5 +1,5 @@
 ---
-title: "Birational Geometry and Arithmetic (Upcoming)"
+title: "Birational Geometry and Arithmetic"
 
 type: events
 
