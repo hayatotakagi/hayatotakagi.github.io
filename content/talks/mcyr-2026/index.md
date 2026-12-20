@@ -13,6 +13,7 @@ event_url_ja: "https://www.math.sci.hokudai.ac.jp/~wakate/mcyr/2026/ja/index.htm
 
 
 location: "Science Bldg. #5, Hokkaido University, Japan"
+location_ja: "北海道大学（北海道）"
 
 date: 2026-03-04
 event_start: 2026-03-04

@@ -1,6 +1,8 @@
 {{ $item := .item }}
 {{ $detail := .detail }}
 {{ $websites := hugo.Data.researcher_links | default dict }}
+{{ $names := hugo.Data.researcher_names | default dict }}
+{{ $isJapanese := eq site.Language.Lang "ja" }}
 
 {{/* Conference or seminar name */}}
 {{ if or $item.Params.event_name $item.Params.event_name_ja }}
@@ -43,13 +45,19 @@
 
 
 
+
 {{/* Co-organizers and organizer role */}}
 
 {{ $coorganizers := slice }}
 {{ $role := $item.Params.organizer_role | default "" }}
 
+{{ if $isJapanese }}
+  {{ $role = $item.Params.organizer_role_ja | default $role }}
+{{ end }}
+
 {{ range $item.Params.organizers }}
-  {{ if and (ne (lower .) "hayato takagi") (ne (lower .) "me") }}
+  {{ $key := lower . }}
+  {{ if and (ne $key "hayato takagi") (ne $key "me") }}
     {{ $coorganizers = $coorganizers | append . }}
   {{ end }}
 {{ end }}
@@ -57,11 +65,15 @@
 {{ if or $coorganizers $role }}
 
   {{ if $detail }}
-    <div class="academic-event-label">Organization</div>
+    <div class="academic-event-label">
+      {{ if $isJapanese }}運営{{ else }}Organization{{ end }}
+    </div>
   {{ end }}
 
   <div class="academic-event-organizers">
-    {{- if not $detail }}({{ end -}}
+    {{- if not $detail -}}
+      {{- if $isJapanese }}（{{ else }}({{ end -}}
+    {{- end -}}
 
     {{- with $role -}}
       <span class="academic-event-role">{{ . }}</span>
@@ -69,39 +81,66 @@
 
     {{- if $coorganizers -}}
 
-      {{- if $role -}}
-        {{ print ", with " }}
-      {{- else if not $detail -}}
-        {{ print "with " }}
+      {{- if $isJapanese -}}
+        {{- if $role }}、{{ end -}}
+        {{- print "共同世話人：" -}}
+      {{- else -}}
+        {{- if $role -}}
+          {{- print ", with " -}}
+        {{- else if not $detail -}}
+          {{- print "with " -}}
+        {{- end -}}
       {{- end -}}
 
       {{- range $i, $name := $coorganizers -}}
+
+        {{/* Separator between names */}}
+
         {{- if $i -}}
-          {{- if eq $i (sub (len $coorganizers) 1) -}}
-            {{ print " and " }}
+          {{- if $isJapanese -}}
+            {{- print "、" -}}
+          {{- else if eq $i (sub (len $coorganizers) 1) -}}
+            {{- print " and " -}}
           {{- else -}}
-            {{ print ", " }}
+            {{- print ", " -}}
           {{- end -}}
         {{- end -}}
 
+        {{/* Original English name as identifier */}}
+
         {{- $key := lower $name -}}
+
+        {{/* Localized display name */}}
+
+        {{- $displayName := $name -}}
+        {{- if $isJapanese -}}
+          {{- with index $names $key -}}
+            {{- $displayName = .ja | default $name -}}
+          {{- end -}}
+        {{- end -}}
+
+        {{/* Language-specific website */}}
+
         {{- $langKey := printf "%s:%s" $key site.Language.Lang -}}
         {{- $url := index $websites $langKey | default (index $websites $key) -}}
 
         {{- with $url -}}
-        <a href="{{ . }}" target="_blank" rel="noopener">{{ $name }}</a>
+          <a href="{{ . }}" target="_blank" rel="noopener">{{ $displayName }}</a>
         {{- else -}}
-        {{- $name }}
+          {{- $displayName -}}
         {{- end -}}
 
       {{- end -}}
 
     {{- end -}}
 
-    {{- if not $detail }}){{ end -}}
+    {{- if not $detail -}}
+      {{- if $isJapanese }}）{{ else }}){{ end -}}
+    {{- end -}}
   </div>
 
 {{ end }}
+
 
 
 {{/* Official event website */}}

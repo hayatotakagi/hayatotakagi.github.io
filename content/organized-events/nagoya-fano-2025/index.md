@@ -7,6 +7,7 @@ type: events
 event_url: "https://sites.google.com/view/nagoya-fano"
 
 location: "Sakata-Hirata Hall, Nagoya University, Japan"
+location_ja: "名古屋大学（愛知県）"
 
 date: 2025-02-03
 event_start: 2025-02-03
