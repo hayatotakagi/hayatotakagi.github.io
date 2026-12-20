@@ -6,4 +6,4 @@
 <a href="{{ .Destination | safeURL }}"
   {{- with .Title }} title="{{ . }}"{{ end -}}
   {{- if or $external $pdf }} target="_blank" rel="noopener"{{ end -}}
->{{ .Text | safeHTML }}</a>
+>{{ .Text | safeHTML }}</a>{{- /* Trim trailing whitespace. */ -}}
