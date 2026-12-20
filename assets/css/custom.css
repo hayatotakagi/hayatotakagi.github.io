@@ -963,3 +963,13 @@ footer .site-last-updated {
     opacity: 1;
   }
 }
+#about .prose h1 + p::after {
+  content: "";
+  display: inline-block;
+  width: 3rem;
+  height: 1px;
+  margin-left: 1rem;
+  vertical-align: middle;
+  background-color: var(--academic-accent);
+  opacity: 0.65;
+}
