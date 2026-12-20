@@ -29,13 +29,7 @@
     {{ end }}
 
     {{ with $item.Params.event_name_ja }}
-      <div class="academic-event-ja" lang="ja">
-        {{ if $linkEventName }}
-          <a href="{{ $eventURL }}" target="_blank" rel="noopener">{{ . }}</a>
-        {{ else }}
-          {{ . }}
-        {{ end }}
-      </div>
+      <div class="academic-event-ja" lang="ja">{{ . }}</div>
     {{ end }}
 
   </div>

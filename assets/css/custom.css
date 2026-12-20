@@ -594,12 +594,12 @@ footer .site-last-updated {
 /* ========================================
    Animated text links
    ======================================== */
-
 :is(
   #about .prose a,
   #papers .paper-title a,
   #papers .paper-coauthors a,
   .academic-event-title a,
+  .academic-event-name a,
   .academic-event-organizers a,
   .academic-event-website a,
   #teaching .prose a
@@ -619,6 +619,7 @@ footer .site-last-updated {
   #papers .paper-title a,
   #papers .paper-coauthors a,
   .academic-event-title a,
+  .academic-event-name a,
   .academic-event-organizers a,
   .academic-event-website a,
   #teaching .prose a
@@ -634,6 +635,7 @@ footer .site-last-updated {
     #papers .paper-title a,
     #papers .paper-coauthors a,
     .academic-event-title a,
+    .academic-event-name a,
     .academic-event-organizers a,
     .academic-event-website a,
     #teaching .prose a
