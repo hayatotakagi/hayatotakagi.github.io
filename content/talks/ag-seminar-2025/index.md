@@ -3,7 +3,7 @@ title: "Degree two unirational parametrizations over the real field"
 type: events
 
 event_name: "Algebraic Geometry seminar"
-event_name_ja: "名古屋代数幾何学セミナー"
+event_name_ja: "代数幾何学セミナー"
 
 event_url: "https://shotanimoto.wordpress.com/ag-seminar-2025-2026/"
 
