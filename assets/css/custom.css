@@ -162,10 +162,10 @@
   color: #d9a4b3;
 }
 
-/* Education timeline */
-
+/* Education and grants timeline */
 #about .prose table {
   width: 100%;
+  table-layout: fixed;
   border: none;
   margin-top: 1rem;
   margin-bottom: 1.5rem;
@@ -201,12 +201,17 @@
   line-height: 1.6;
 }
 
-/* Mobile layout */
+/* Mobile layout for education and grants */
 @media (max-width: 640px) {
   #about .prose table td:first-child {
-    width: auto;
+    width: 33%;
+    box-sizing: border-box;
     white-space: normal;
     padding-right: 0.75rem;
+  }
+
+  #about .prose table td:nth-child(2) {
+    overflow-wrap: anywhere;
   }
 }
 
